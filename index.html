@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe-Game</title>
+    <style>*{
+        margin: 0;
+        padding: 0;
+    }
+    body{
+        background-color: aquamarine;
+        text-align: center;
+    }
+    .container{
+        height: 70vh;
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+    }
+    .Game{
+        height: 60vmin;
+        width: 60vmin;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5vmin;
+    }
+    .box{
+        height: 18vmin;
+        width: 18vmin; background-color: beige;
+        justify-content: center;
+        align-items: center;
+        border-radius: 1rem;
+        box-shadow: 0 0 1rem rgba(0,0,0,0.3);
+        font-size: 12vmin;
+        color: brown;
+    }
+    #reset-btn{
+        margin-top: 3rem;
+        font-size: 2rem;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+    #reset-btn:hover{
+        cursor: pointer;
+        background-color: darkgrey;
+    } 
+    
+    #msg{
+        font-size: 3rem;
+
+    }
+        </style>
+</head>
+<body>
+    <h1>Tic Tac Toe</h1>
+    <div class="container">
+    <div class="Game">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+    </div>
+    
+</div>
+ <div class="msg-container">
+        <p id ="msg">Winner</p>
+     </div>
+<button id="reset-btn">Reset Game</button>
+
+<script>
+    let boxes = document.querySelectorAll(".box");
+    let resetbtn = document.querySelector("#reset-btn");
+    let msgContainer = document.querySelector(".msg-container");
+    let msg = document.querySelector("#msg");
+    let turno = true;
+    let isGameOver = false;
+    const winPatterns = [
+        [0,1,2],
+        [0,3,6],
+        [0,4,8],
+        [1,4,7],
+        [2,5,8],
+        [2,4,6],
+        [3,4,5],
+        [6,7,8],
+
+    ];
+    const resetGame = () => {
+        turno = true;
+        enableBoxes ();
+        msgContainer.classList.add("hide");
+
+    msg.innerText = "Game reset.play again!";
+ 
+    }
+    boxes.forEach((box) =>{
+        box.addEventListener("click",() => {
+            console.log("box was clicked");
+            if(isGameOver)
+            return;
+            if(turno){
+                box.innerText ="o";
+                turno = false;
+            } else{
+                box.innerText ="x";
+                turno =true;
+            }
+            box.disabled = true;
+            checkWinner();
+        });
+    });
+    const disableBoxes = () => {
+        for(let box of boxes){
+            box.disabled = true;
+        }
+    }
+     const enableBoxes = () => {
+        for(let box of boxes){
+            box.disabled = false;
+            box.innerText="";
+        }
+    }
+    const showWinner = (Winner) =>{
+        msg.innerText = `congratulation, Winner is ${Winner}`;
+        msgContainer.classList.remove("hide");
+        disableBoxes();
+    };
+    const checkWinner = () => {
+        for(pattern of winPatterns) {
+    let pos1Val = boxes[pattern[0]].innerText;
+    let pos2Val = boxes[pattern[1]].innerText;
+    let pos3Val = boxes[pattern[2]].innerText;
+    if(pos1Val != "" && pos2Val !="" && pos3Val != ""){
+        if(pos1Val === pos2Val && pos2Val ===pos3Val){
+            console.log("winner",pos1Val);
+            showWinner(pos1Val);
+
+        }
+    }
+        }
+    };
+    resetbtn.addEventListener("click",resetGame);
+
+
+
+</script>
+</body>
+</html>
